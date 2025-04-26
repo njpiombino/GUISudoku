@@ -1,5 +1,6 @@
 package edu.wm.cs.cs301.sudoku.view;
 
+import edu.wm.cs.cs301.sudoku.controller.SudokuController;
 import edu.wm.cs.cs301.sudoku.model.SudokuPuzzle;
 
 import javax.swing.*;
@@ -17,7 +18,7 @@ public class SudokuGUI {
     private JPanel panel;
 
     public SudokuGUI() {
-        puzzle = new SudokuPuzzle();
+        puzzle = new SudokuPuzzle(this);
         currentBoard = puzzle.getCurrent();
         labelBoard = new JLabel[9][9];
 
@@ -82,6 +83,7 @@ public class SudokuGUI {
                     for (int c = 0; c < 3; c++) {
                         JLabel currentLabel = new JLabel("",JLabel.CENTER);
                         currentLabel.setOpaque(true);
+                        currentLabel.setFont(new Font("Arial", Font.BOLD, 20));
                         currentPanel.add(currentLabel);
                         labelBoard[r+i*3][c+j*3] = currentLabel;
                         if (currentBoard[r+i*3][c+j*3]==0) {
@@ -95,7 +97,17 @@ public class SudokuGUI {
             }
         }
 
+        labelBoard[4][4].setBackground(Color.lightGray);
+
         frame.pack();
+
+        frame.addKeyListener(new SudokuController(puzzle));
+    }
+
+    public void insertNumber(int r, int c, int n) {
+        currentBoard[r][c] = n;
+        labelBoard[r][c].setText("  " + n + "  ");
+        frame.repaint();
     }
 
 }

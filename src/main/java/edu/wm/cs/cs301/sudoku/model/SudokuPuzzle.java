@@ -1,5 +1,7 @@
 package edu.wm.cs.cs301.sudoku.model;
 
+import edu.wm.cs.cs301.sudoku.view.SudokuGUI;
+
 public class SudokuPuzzle {
     public static final int NUM_ROWS = 9;
     public static final int NUM_COLS = 9;
@@ -15,7 +17,14 @@ public class SudokuPuzzle {
     private int[][] start = new int[NUM_ROWS][NUM_COLS];
     private int counter;
 
-    public SudokuPuzzle() {
+    private int row = 4;
+    private int col = 4;
+
+    private SudokuGUI sudokuGUI;
+
+    public SudokuPuzzle(SudokuGUI s) {
+        sudokuGUI = s;
+
         setUp();
         for (int r = 0; r<9; r++) {
             for (int c = 0; c<9; c++) {
@@ -370,7 +379,8 @@ public class SudokuPuzzle {
         return false;
     }
 
-    public void insertMove(int r, int c, int v) {
-        current[r][c] = v;
+    public void insertMove(int v) {
+        current[row][col] = v;
+        sudokuGUI.insertNumber(row,col,v);
     }
 }

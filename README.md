@@ -15,3 +15,9 @@ On all systems, use the following command from the project's top-level directory
 ```
 java -jar build/libs/GUISudoku-1.0-SNAPSHOT.jar
 ```
+
+Changes made from initial UML:
+SudokuGUI has a SudokuController, composite (addition)
+SudokuController has a SudokuPuzzle, composite, (change from SudokuPuzzle has a SudokuController, composite)
+row and col instead of currentSpot (in SudokuPuzzle)
+SudokuPuzzle has a SudokuGUI, composite (addition)
