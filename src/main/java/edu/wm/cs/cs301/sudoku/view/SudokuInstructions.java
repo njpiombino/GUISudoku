@@ -5,14 +5,19 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
-public class SudokuInstructions extends  JDialog {
-    public SudokuInstructions() {
-        this.setLocationRelativeTo(null);
-        this.setVisible(true);
-        this.setTitle("Instructions");
+public class SudokuInstructions {
+
+    public SudokuInstructions() {}
+
+    public static void showInstructions() {
+        JDialog dialog = new JDialog();
+
+        dialog.setLocationRelativeTo(null);
+        dialog.setVisible(true);
+        dialog.setTitle("Instructions");
 
         JPanel panel = new JPanel();
-        this.getContentPane().add(panel);
+        dialog.getContentPane().add(panel);
         panel.setLayout(new BorderLayout());
 
         JPanel textPanel = new JPanel();
@@ -41,11 +46,11 @@ public class SudokuInstructions extends  JDialog {
         button.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                dispose();
+                dialog.dispose();
             }
         });
         buttonPanel.add(button);
 
-        this.pack();
+        dialog.pack();
     }
 }
