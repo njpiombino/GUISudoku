@@ -3,6 +3,8 @@ package edu.wm.cs.cs301.sudoku.view;
 import edu.wm.cs.cs301.sudoku.model.SudokuPuzzle;
 
 import javax.swing.*;
+import javax.swing.border.Border;
+import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -63,6 +65,37 @@ public class SudokuGUI {
         menuBar.add(file);
 
         frame.setJMenuBar(menuBar);
+
+        panel = new JPanel();
+        panel.setLayout(new GridLayout(3,3));
+        frame.getContentPane().add(panel);
+
+        for (int i = 0; i<3; i++) {
+            for (int j = 0; j<3; j++) {
+                JPanel currentPanel = new JPanel();
+                currentPanel.setLayout(new GridLayout(3, 3, 5, 5));
+                panel.add(currentPanel);
+                Border lineBorder = BorderFactory.createLineBorder(Color.BLACK, 2); // Black line, 2 pixels thick
+                currentPanel.setBorder(lineBorder);
+
+                for (int r = 0; r < 3; r++) {
+                    for (int c = 0; c < 3; c++) {
+                        JLabel currentLabel = new JLabel("",JLabel.CENTER);
+                        currentLabel.setOpaque(true);
+                        currentPanel.add(currentLabel);
+                        labelBoard[r+i*3][c+j*3] = currentLabel;
+                        if (currentBoard[r+i*3][c+j*3]==0) {
+                            currentLabel.setText("  -  ");
+                        }
+                        else {
+                            currentLabel.setText("  " + currentBoard[r + i * 3][c + j * 3] + "  ");
+                        }
+                    }
+                }
+            }
+        }
+
+        frame.pack();
     }
 
 }
