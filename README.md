@@ -17,6 +17,7 @@ java -jar build/libs/GUISudoku-1.0-SNAPSHOT.jar
 ```
 
 Changes made from initial UML:
+Main has a SudokuPuzzle rather than a SudokuGUI, composite (change)
 SudokuGUI has a SudokuController, composite (addition)
 SudokuController has a SudokuPuzzle, composite, (change from SudokuPuzzle has a SudokuController, composite)
 row and col instead of currentSpot (in SudokuPuzzle)

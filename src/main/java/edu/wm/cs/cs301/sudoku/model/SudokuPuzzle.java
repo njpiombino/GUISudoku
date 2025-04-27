@@ -36,6 +36,14 @@ public class SudokuPuzzle {
         return current;
     }
 
+    public int[][] getSolution() {
+        return solution;
+    }
+
+    public int[][] getStart() {
+        return start;
+    }
+
     /**
      * Creates a new ready to play board
      */
