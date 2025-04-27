@@ -9,6 +9,9 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+/**
+ * Creates and manages the GUI for the main sudoku board frame
+ */
 public class SudokuGUI {
 
     private SudokuPuzzle puzzle;
@@ -104,6 +107,12 @@ public class SudokuGUI {
         frame.addKeyListener(new SudokuController(puzzle));
     }
 
+    /**
+     * Inserts a number onto the GUI sudoku board to be displayed
+     * @param r row position of insertion
+     * @param c column position of insertion
+     * @param n number to be inserted
+     */
     public void insertNumber(int r, int c, int n) {
         if (n==0) {
             labelBoard[r][c].setText("  -  ");
@@ -114,6 +123,9 @@ public class SudokuGUI {
         frame.repaint();
     }
 
+    /**
+     * Creates a JDialog that displays text informing the user that their move is invalid
+     */
     public void invalidMove() {
         JDialog invalid = new JDialog();
         JLabel label = new JLabel("Move is invalid, please try again");
@@ -124,6 +136,12 @@ public class SudokuGUI {
         invalid.pack();
     }
 
+    /**
+     * Colors the current selected spot light gray, and the previous spot white
+     * @param r row position of current spot
+     * @param c column position of current spot
+     * @param d direction of new spot from previous spot
+     */
     public void colorLabels(int r, int c, String d) {
         switch (d) {
             case "right":
@@ -143,6 +161,10 @@ public class SudokuGUI {
         frame.repaint();
     }
 
+    /**
+     * Creates a JDialog that displays text informing the user that they won and prompts the user
+     * with two choices: to play again or to quit
+     */
     public void gameEndDialog() {
         JDialog gameEnd = new JDialog();
         gameEnd.setLocationRelativeTo(null);
@@ -181,11 +203,17 @@ public class SudokuGUI {
         gameEnd.pack();
     }
 
+    /**
+     * Ends the game
+     */
     public void endGame() {
         frame.dispose();
         System.exit(0);
     }
 
+    /**
+     * Starts a new game
+     */
     public void newGame() {
         frame.dispose();
         new SudokuGUI();

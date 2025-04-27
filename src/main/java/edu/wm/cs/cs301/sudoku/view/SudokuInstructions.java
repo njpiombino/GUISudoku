@@ -5,10 +5,16 @@ import java.awt.*;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
+/**
+ * Creates the GUI for the instruction JDialog
+ */
 public class SudokuInstructions {
 
     public SudokuInstructions() {}
 
+    /**
+     * Creates and displays the instructions JDialog
+     */
     public static void showInstructions() {
         JDialog dialog = new JDialog();
 

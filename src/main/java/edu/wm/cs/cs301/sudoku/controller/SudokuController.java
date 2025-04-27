@@ -5,6 +5,9 @@ import edu.wm.cs.cs301.sudoku.model.SudokuPuzzle;
 import java.awt.event.KeyAdapter;
 import java.awt.event.KeyEvent;
 
+/**
+ * Maps keys pressed by the user to different functions within the SudokuPuzzle class
+ */
 public class SudokuController extends KeyAdapter {
 
     private SudokuPuzzle puzzle;
@@ -13,6 +16,10 @@ public class SudokuController extends KeyAdapter {
         puzzle = s;
     }
 
+    /**
+     * Detects when a key is pressed and calls its designated function
+     * @param e the event to be processed
+     */
     public void keyPressed(KeyEvent e) {
         switch (e.getKeyCode()) {
             case KeyEvent.VK_UP:

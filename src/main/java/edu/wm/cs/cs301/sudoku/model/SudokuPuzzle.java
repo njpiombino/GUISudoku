@@ -37,6 +37,9 @@ public class SudokuPuzzle {
         return current;
     }
 
+    /**
+     * Creates a new ready to play board
+     */
     public void setUp() {
         fillGrid();
         for (int r = 0; r<9; r++) {
@@ -73,6 +76,10 @@ public class SudokuPuzzle {
         }
     }
 
+    /**
+     * Checks to see if the board is completed
+     * @return true if the board is completed, false otherwise
+     */
     public boolean checkGrid() {
         for (int r = 0; r<9; r++) {
             for (int c = 0; c<9; c++) {
@@ -84,6 +91,9 @@ public class SudokuPuzzle {
         return true;
     }
 
+    /**
+     * @return true if board can be solved, false otherwise
+     */
     public boolean solveGrid() {
         int row = 0;
         int col = 0;
@@ -210,6 +220,10 @@ public class SudokuPuzzle {
         return false;
     }
 
+    /**
+     * Fills the board with numbers
+     * @return returns true if the board is successfully filled, false otherwise
+     */
     public boolean fillGrid() {
         int row = 0;
         int col = 0;
@@ -342,6 +356,10 @@ public class SudokuPuzzle {
         return false;
     }
 
+    /**
+     * Inserts the user's value into the selected spot if it is valid, calls invalidMove() in SudokuGUI otherwise
+     * @param v value to be inserted
+     */
     public void insertMove(int v) {
         if (checkMove(v)) {
             current[row][col] = v;
@@ -355,6 +373,11 @@ public class SudokuPuzzle {
         }
     }
 
+    /**
+     * Checks if the given value can be validly placed at the selected spot
+     * @param v value to be checked
+     * @return
+     */
     public boolean checkMove(int v) {
         if (start[row][col] == 0) {
             if (v == 0) {
@@ -382,21 +405,33 @@ public class SudokuPuzzle {
         return true;
     }
 
+    /**
+     * Moves the selected spot right by one
+     */
     public void right() {
         col = (col+1)%9;
         sudokuGUI.colorLabels(row,col,"right");
     }
 
+    /**
+     * Moves the selected spot left by one
+     */
     public void left() {
         col = (col+8)%9;
         sudokuGUI.colorLabels(row,col,"left");
     }
 
+    /**
+     * Moves the selected spot up by one
+     */
     public void up() {
         row = (row+8)%9;
         sudokuGUI.colorLabels(row,col,"up");
     }
 
+    /**
+     * Moves the selected spot down by one
+     */
     public void down() {
         row = (row+1)%9;
         sudokuGUI.colorLabels(row,col,"down");
