@@ -380,7 +380,39 @@ public class SudokuPuzzle {
     }
 
     public void insertMove(int v) {
-        current[row][col] = v;
-        sudokuGUI.insertNumber(row,col,v);
+        if (checkMove(v)) {
+            current[row][col] = v;
+            sudokuGUI.insertNumber(row, col, v);
+        }
+        else {
+            sudokuGUI.invalidMove();
+        }
+    }
+
+    public boolean checkMove(int v) {
+        if (start[row][col] == 0) {
+            if (v == 0) {
+                if (current[row][col] == 0) {
+                    return false;
+                }
+            }
+            else {
+                for (int i = 0; i < 9; i++) {
+                    if (current[i][col] == v || current[row][i] == v) {
+                        return false;
+                    }
+                }
+                for (int r = (row / 3) * 3; r < ((row / 3) * 3) + 3; r++) {
+                    for (int c = (col / 3) * 3; c < ((col / 3) * 3) + 3; c++) {
+                        if (current[r][c] == v) {
+                            return false;
+                        }
+                    }
+                }
+            }
+        } else {
+            return false;
+        }
+        return true;
     }
 }

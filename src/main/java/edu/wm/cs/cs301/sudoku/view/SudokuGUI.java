@@ -110,4 +110,14 @@ public class SudokuGUI {
         frame.repaint();
     }
 
+    public void invalidMove() {
+        JDialog invalid = new JDialog();
+        JLabel label = new JLabel("Invalid move!");
+        label.setFont(new Font("Arial", Font.ITALIC, 20));
+        invalid.getContentPane().add(label);
+        invalid.setLocationRelativeTo(null);
+        invalid.setVisible(true);
+        invalid.pack();
+    }
+
 }
