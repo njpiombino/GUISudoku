@@ -44,7 +44,7 @@ public class SudokuPuzzle {
                 solution[r][c] = current[r][c];
             }
         }
-        int attempts = 4; //difficulty
+        int attempts = 1; //difficulty
         counter = 1;
         java.util.Random rand = new java.util.Random();
         while (attempts>0) {

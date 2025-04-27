@@ -144,11 +144,46 @@ public class SudokuGUI {
     }
 
     public void gameEndDialog() {
-        System.out.println("You win");
+        JDialog gameEnd = new JDialog();
+        gameEnd.setLocationRelativeTo(null);
+        gameEnd.setVisible(true);
+
+        JPanel panel = new JPanel();
+        gameEnd.getContentPane().add(panel);
+        panel.setLayout(new BorderLayout());
+
+        JLabel label = new JLabel("Congratulations, you won!!!");
+        label.setFont(new Font("Arial", Font.ITALIC, 20));
+        panel.add(label,BorderLayout.CENTER);
+
+        JPanel buttonPanel = new JPanel();
+
+        JButton button = new JButton("Play Again");
+        button.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                newGame();
+            }
+        });
+        buttonPanel.add(button);
+
+        JButton button2 = new JButton("Quit");
+        button2.addActionListener(new ActionListener() {
+            @Override
+            public void actionPerformed(ActionEvent e) {
+                endGame();
+            }
+        });
+        buttonPanel.add(button2);
+
+        panel.add(buttonPanel,BorderLayout.SOUTH);
+
+        gameEnd.pack();
     }
 
     public void endGame() {
         frame.dispose();
+        System.exit(0);
     }
 
     public void newGame() {
