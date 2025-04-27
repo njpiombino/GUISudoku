@@ -14,6 +14,25 @@ public class SudokuController extends KeyAdapter {
     }
 
     public void keyPressed(KeyEvent e) {
+        switch (e.getKeyCode()) {
+            case KeyEvent.VK_UP:
+                puzzle.up();
+                break;
+            case KeyEvent.VK_DOWN:
+                puzzle.down();
+                break;
+            case KeyEvent.VK_RIGHT:
+                puzzle.right();
+                break;
+            case KeyEvent.VK_LEFT:
+                puzzle.left();
+                break;
+
+        }
+    }
+
+    @Override
+    public void keyTyped(KeyEvent e) {
         if (e.getID() == KeyEvent.KEY_TYPED) {
             switch (e.getKeyChar()) {
                 case KeyEvent.VK_0:
@@ -57,21 +76,6 @@ public class SudokuController extends KeyAdapter {
                     puzzle.insertMove(9);
                     break;
             }
-        }
-        switch (e.getKeyCode()) {
-            case KeyEvent.VK_UP:
-                puzzle.up();
-                break;
-            case KeyEvent.VK_DOWN:
-                puzzle.down();
-                break;
-            case KeyEvent.VK_RIGHT:
-                puzzle.right();
-                break;
-            case KeyEvent.VK_LEFT:
-                puzzle.left();
-                break;
-
         }
     }
 }

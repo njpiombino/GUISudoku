@@ -37,43 +37,6 @@ public class SudokuPuzzle {
         return current;
     }
 
-    public int[][] getSolution() {
-        return solution;
-    }
-
-    public int[][] getStart() {
-        return start;
-    }
-
-    public void printBoard(int[][] arr) {
-        System.out.println("    A  B  C   D  E  F   G  H  I");
-        System.out.println("  +-----------------------------+");
-        System.out.println("  |         |         |         |");
-        System.out.println(("A | "+arr[0][0]+"  "+arr[0][1]+"  "+arr[0][2]+" | "+arr[0][3]+"  "+arr[0][4]+"  "+arr[0][5]+" | "+arr[0][6]+"  "+arr[0][7]+"  "+arr[0][8]+" | ").replace("0"," "));
-        System.out.println("  |         |         |         |");
-        System.out.println(("B | "+arr[1][0]+"  "+arr[1][1]+"  "+arr[1][2]+" | "+arr[1][3]+"  "+arr[1][4]+"  "+arr[1][5]+" | "+arr[1][6]+"  "+arr[1][7]+"  "+arr[1][8]+" | ").replace("0"," "));
-        System.out.println("  |         |         |         |");
-        System.out.println(("C | "+arr[2][0]+"  "+arr[2][1]+"  "+arr[2][2]+" | "+arr[2][3]+"  "+arr[2][4]+"  "+arr[2][5]+" | "+arr[2][6]+"  "+arr[2][7]+"  "+arr[2][8]+" | ").replace("0"," "));
-        System.out.println("  |         |         |         |");
-        System.out.println("  +-----------------------------+");
-        System.out.println("  |         |         |         |");
-        System.out.println(("D | "+arr[3][0]+"  "+arr[3][1]+"  "+arr[3][2]+" | "+arr[3][3]+"  "+arr[3][4]+"  "+arr[3][5]+" | "+arr[3][6]+"  "+arr[3][7]+"  "+arr[3][8]+" | ").replace("0"," "));
-        System.out.println("  |         |         |         |");
-        System.out.println(("E | "+arr[4][0]+"  "+arr[4][1]+"  "+arr[4][2]+" | "+arr[4][3]+"  "+arr[4][4]+"  "+arr[4][5]+" | "+arr[4][6]+"  "+arr[4][7]+"  "+arr[4][8]+" | ").replace("0"," "));
-        System.out.println("  |         |         |         |");
-        System.out.println(("F | "+arr[5][0]+"  "+arr[5][1]+"  "+arr[5][2]+" | "+arr[5][3]+"  "+arr[5][4]+"  "+arr[5][5]+" | "+arr[5][6]+"  "+arr[5][7]+"  "+arr[5][8]+" | ").replace("0"," "));
-        System.out.println("  |         |         |         |");
-        System.out.println("  +-----------------------------+");
-        System.out.println("  |         |         |         |");
-        System.out.println(("G | "+arr[6][0]+"  "+arr[6][1]+"  "+arr[6][2]+" | "+arr[6][3]+"  "+arr[6][4]+"  "+arr[6][5]+" | "+arr[6][6]+"  "+arr[6][7]+"  "+arr[6][8]+" | ").replace("0"," "));
-        System.out.println("  |         |         |         |");
-        System.out.println(("H | "+arr[7][0]+"  "+arr[7][1]+"  "+arr[7][2]+" | "+arr[7][3]+"  "+arr[7][4]+"  "+arr[7][5]+" | "+arr[7][6]+"  "+arr[7][7]+"  "+arr[7][8]+" | ").replace("0"," "));
-        System.out.println("  |         |         |         |");
-        System.out.println(("I | "+arr[8][0]+"  "+arr[8][1]+"  "+arr[8][2]+" | "+arr[8][3]+"  "+arr[8][4]+"  "+arr[8][5]+" | "+arr[8][6]+"  "+arr[8][7]+"  "+arr[8][8]+" | ").replace("0"," "));
-        System.out.println("  |         |         |         |");
-        System.out.println("  +-----------------------------+");
-    }
-
     public void setUp() {
         fillGrid();
         for (int r = 0; r<9; r++) {
@@ -81,7 +44,7 @@ public class SudokuPuzzle {
                 solution[r][c] = current[r][c];
             }
         }
-        int attempts = 4;
+        int attempts = 4; //difficulty
         counter = 1;
         java.util.Random rand = new java.util.Random();
         while (attempts>0) {
@@ -387,6 +350,9 @@ public class SudokuPuzzle {
         else {
             sudokuGUI.invalidMove();
         }
+        if (checkGrid()) {
+            sudokuGUI.gameEndDialog();
+        }
     }
 
     public boolean checkMove(int v) {
@@ -418,21 +384,21 @@ public class SudokuPuzzle {
 
     public void right() {
         col = (col+1)%9;
-        sudokuGUI.changeSpot(row,col,"right");
+        sudokuGUI.colorLabels(row,col,"right");
     }
 
     public void left() {
         col = (col+8)%9;
-        sudokuGUI.changeSpot(row,col,"left");
+        sudokuGUI.colorLabels(row,col,"left");
     }
 
     public void up() {
         row = (row+8)%9;
-        sudokuGUI.changeSpot(row,col,"up");
+        sudokuGUI.colorLabels(row,col,"up");
     }
 
     public void down() {
         row = (row+1)%9;
-        sudokuGUI.changeSpot(row,col,"down");
+        sudokuGUI.colorLabels(row,col,"down");
     }
 }

@@ -106,8 +106,12 @@ public class SudokuGUI {
     }
 
     public void insertNumber(int r, int c, int n) {
-        currentBoard[r][c] = n;
-        labelBoard[r][c].setText("  " + n + "  ");
+        if (n==0) {
+            labelBoard[r][c].setText("  -  ");
+        }
+        else {
+            labelBoard[r][c].setText("  " + n + "  ");
+        }
         frame.repaint();
     }
 
@@ -121,7 +125,7 @@ public class SudokuGUI {
         invalid.pack();
     }
 
-    public void changeSpot(int r, int c, String d) {
+    public void colorLabels(int r, int c, String d) {
         switch (d) {
             case "right":
                 labelBoard[r][(c+8)%9].setBackground(Color.white);
@@ -138,6 +142,10 @@ public class SudokuGUI {
         }
         labelBoard[r][c].setBackground(Color.lightGray);
         frame.repaint();
+    }
+
+    public void gameEndDialog() {
+        System.out.println("You win");
     }
 
 }
