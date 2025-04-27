@@ -33,12 +33,11 @@ public class SudokuGUI {
         JMenu file = new JMenu("File");
 
         JMenuItem restart = new JMenuItem("Start Over");
-        restart.setToolTipText("Restart game");
+        restart.setToolTipText("New game");
         restart.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent event) {
-                //restart game
-                frame.dispose();
-                new SudokuGUI();
+                //new game
+                newGame();
             }
         });
         file.add(restart);
@@ -58,7 +57,7 @@ public class SudokuGUI {
         fileClose.addActionListener(new ActionListener() {
             public void actionPerformed(ActionEvent event) {
                 //close game
-                frame.dispose();
+                endGame();
             }
         });
         file.add(fileClose);
@@ -146,6 +145,15 @@ public class SudokuGUI {
 
     public void gameEndDialog() {
         System.out.println("You win");
+    }
+
+    public void endGame() {
+        frame.dispose();
+    }
+
+    public void newGame() {
+        frame.dispose();
+        new SudokuGUI();
     }
 
 }
