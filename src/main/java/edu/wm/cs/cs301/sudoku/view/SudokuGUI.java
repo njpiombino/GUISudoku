@@ -84,6 +84,7 @@ public class SudokuGUI {
                         JLabel currentLabel = new JLabel("",JLabel.CENTER);
                         currentLabel.setOpaque(true);
                         currentLabel.setFont(new Font("Arial", Font.BOLD, 20));
+                        currentLabel.setBackground(Color.white);
                         currentPanel.add(currentLabel);
                         labelBoard[r+i*3][c+j*3] = currentLabel;
                         if (currentBoard[r+i*3][c+j*3]==0) {
@@ -97,7 +98,7 @@ public class SudokuGUI {
             }
         }
 
-        labelBoard[4][4].setBackground(Color.lightGray);
+        labelBoard[4][4].setBackground(Color.lightGray); //initial starting spot, middle of screen
 
         frame.pack();
 
@@ -118,6 +119,25 @@ public class SudokuGUI {
         invalid.setLocationRelativeTo(null);
         invalid.setVisible(true);
         invalid.pack();
+    }
+
+    public void changeSpot(int r, int c, String d) {
+        switch (d) {
+            case "right":
+                labelBoard[r][(c+8)%9].setBackground(Color.white);
+                break;
+            case "left":
+                labelBoard[r][(c+1)%9].setBackground(Color.white);
+                break;
+            case "up":
+                labelBoard[(r+1)%9][c].setBackground(Color.white);
+                break;
+            case "down":
+                labelBoard[(r+8)%9][c].setBackground(Color.white);
+                break;
+        }
+        labelBoard[r][c].setBackground(Color.lightGray);
+        frame.repaint();
     }
 
 }

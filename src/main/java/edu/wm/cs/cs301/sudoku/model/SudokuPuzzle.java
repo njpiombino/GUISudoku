@@ -415,4 +415,24 @@ public class SudokuPuzzle {
         }
         return true;
     }
+
+    public void right() {
+        col = (col+1)%9;
+        sudokuGUI.changeSpot(row,col,"right");
+    }
+
+    public void left() {
+        col = (col+8)%9;
+        sudokuGUI.changeSpot(row,col,"left");
+    }
+
+    public void up() {
+        row = (row+8)%9;
+        sudokuGUI.changeSpot(row,col,"up");
+    }
+
+    public void down() {
+        row = (row+1)%9;
+        sudokuGUI.changeSpot(row,col,"down");
+    }
 }
