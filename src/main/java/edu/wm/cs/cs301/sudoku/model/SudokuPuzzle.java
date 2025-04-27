@@ -22,15 +22,14 @@ public class SudokuPuzzle {
 
     private SudokuGUI sudokuGUI;
 
-    public SudokuPuzzle(SudokuGUI s) {
-        sudokuGUI = s;
-
+    public SudokuPuzzle() {
         setUp();
         for (int r = 0; r<9; r++) {
             for (int c = 0; c<9; c++) {
                 start[r][c] = current[r][c];
             }
         }
+        sudokuGUI = new SudokuGUI(this);
     }
 
     public int[][] getCurrent() {

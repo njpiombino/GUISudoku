@@ -20,8 +20,8 @@ public class SudokuGUI {
     private JFrame frame;
     private JPanel panel;
 
-    public SudokuGUI() {
-        puzzle = new SudokuPuzzle(this);
+    public SudokuGUI(SudokuPuzzle p) {
+        puzzle = p;
         currentBoard = puzzle.getCurrent();
         labelBoard = new JLabel[9][9];
 
@@ -216,7 +216,7 @@ public class SudokuGUI {
      */
     public void newGame() {
         frame.dispose();
-        new SudokuGUI();
+        new SudokuPuzzle();
     }
 
 }
