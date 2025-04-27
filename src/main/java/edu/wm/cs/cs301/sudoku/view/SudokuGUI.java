@@ -30,7 +30,7 @@ public class SudokuGUI {
         frame.setResizable(false);
 
         JMenuBar menuBar = new JMenuBar();
-        JMenu file = new JMenu("File");
+        JMenu file = new JMenu("Menu");
 
         JMenuItem restart = new JMenuItem("Start Over");
         restart.setToolTipText("New game");
@@ -116,7 +116,7 @@ public class SudokuGUI {
 
     public void invalidMove() {
         JDialog invalid = new JDialog();
-        JLabel label = new JLabel("Invalid move!");
+        JLabel label = new JLabel("Move is invalid, please try again");
         label.setFont(new Font("Arial", Font.ITALIC, 20));
         invalid.getContentPane().add(label);
         invalid.setLocationRelativeTo(null);
