@@ -383,7 +383,7 @@ public class SudokuPuzzle {
     /**
      * Checks if the given value can be validly placed at the selected spot
      * @param v value to be checked
-     * @return
+     * @return true if move is valid, false otherwise
      */
     private boolean checkMove(int v) {
         if (start[row][col] == 0) {
