@@ -16,8 +16,8 @@ public class SudokuGUI {
 
     private SudokuPuzzle puzzle;
     private int[][] currentBoard;
-    private JLabel[][] labelBoard;
-    private JFrame frame;
+    private static JLabel[][] labelBoard;
+    private static JFrame frame;
     private JPanel panel;
 
     public SudokuGUI(SudokuPuzzle p) {
@@ -120,7 +120,7 @@ public class SudokuGUI {
      * @param c column position of insertion
      * @param n number to be inserted
      */
-    public void insertNumber(int r, int c, int n) {
+    public static void insertNumber(int r, int c, int n) {
         if (n==0) {
             labelBoard[r][c].setText("  -  ");
         }
@@ -133,7 +133,7 @@ public class SudokuGUI {
     /**
      * Creates a JDialog that displays text informing the user that their move is invalid
      */
-    public void invalidMove() {
+    public static void invalidMove() {
         JDialog invalid = new JDialog();
         JLabel label = new JLabel("Move is invalid, please try again");
         label.setFont(new Font("Arial", Font.ITALIC, 20));
@@ -149,7 +149,7 @@ public class SudokuGUI {
      * @param c column position of current spot
      * @param d direction of new spot from previous spot
      */
-    public void colorLabels(int r, int c, String d) {
+    public static void colorLabels(int r, int c, String d) {
         switch (d) {
             case "right":
                 labelBoard[r][(c+8)%9].setBackground(Color.white);
@@ -172,7 +172,7 @@ public class SudokuGUI {
      * Creates a JDialog that displays text informing the user that they won and prompts the user
      * with two choices: to play again or to quit
      */
-    public void gameEndDialog() {
+    public static void gameEndDialog() {
         JDialog gameEnd = new JDialog();
         gameEnd.setLocationRelativeTo(null);
         gameEnd.setVisible(true);
@@ -213,7 +213,7 @@ public class SudokuGUI {
     /**
      * Ends the game
      */
-    private void endGame() {
+    private static void endGame() {
         frame.dispose();
         System.exit(0);
     }
@@ -221,9 +221,9 @@ public class SudokuGUI {
     /**
      * Starts a new game
      */
-    private void newGame() {
+    private static void newGame() {
         frame.dispose();
-        new SudokuPuzzle();
+        new SudokuGUI(new SudokuPuzzle());
     }
 
 }

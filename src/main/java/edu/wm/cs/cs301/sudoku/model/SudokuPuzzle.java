@@ -20,8 +20,6 @@ public class SudokuPuzzle {
     private int row = 4;
     private int col = 4;
 
-    private SudokuGUI sudokuGUI;
-
     public SudokuPuzzle() {
         setUp();
         for (int r = 0; r<9; r++) {
@@ -29,7 +27,6 @@ public class SudokuPuzzle {
                 start[r][c] = current[r][c];
             }
         }
-        sudokuGUI = new SudokuGUI(this);
     }
 
     public int[][] getCurrent() {
@@ -370,13 +367,13 @@ public class SudokuPuzzle {
     public void insertMove(int v) {
         if (checkMove(v)) {
             current[row][col] = v;
-            sudokuGUI.insertNumber(row, col, v);
+            SudokuGUI.insertNumber(row, col, v);
         }
         else {
-            sudokuGUI.invalidMove();
+            SudokuGUI.invalidMove();
         }
         if (checkGrid()) {
-            sudokuGUI.gameEndDialog();
+            SudokuGUI.gameEndDialog();
         }
     }
 
@@ -417,7 +414,7 @@ public class SudokuPuzzle {
      */
     public void right() {
         col = (col+1)%9;
-        sudokuGUI.colorLabels(row,col,"right");
+        SudokuGUI.colorLabels(row,col,"right");
     }
 
     /**
@@ -425,7 +422,7 @@ public class SudokuPuzzle {
      */
     public void left() {
         col = (col+8)%9;
-        sudokuGUI.colorLabels(row,col,"left");
+        SudokuGUI.colorLabels(row,col,"left");
     }
 
     /**
@@ -433,7 +430,7 @@ public class SudokuPuzzle {
      */
     public void up() {
         row = (row+8)%9;
-        sudokuGUI.colorLabels(row,col,"up");
+        SudokuGUI.colorLabels(row,col,"up");
     }
 
     /**
@@ -441,6 +438,6 @@ public class SudokuPuzzle {
      */
     public void down() {
         row = (row+1)%9;
-        sudokuGUI.colorLabels(row,col,"down");
+        SudokuGUI.colorLabels(row,col,"down");
     }
 }
