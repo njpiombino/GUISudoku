@@ -47,7 +47,7 @@ public class SudokuPuzzle {
     /**
      * Creates a new ready to play board
      */
-    public void setUp() {
+    private void setUp() {
         fillGrid();
         for (int r = 0; r<9; r++) {
             for (int c = 0; c<9; c++) {
@@ -87,7 +87,7 @@ public class SudokuPuzzle {
      * Checks to see if the board is completed
      * @return true if the board is completed, false otherwise
      */
-    public boolean checkGrid() {
+    private boolean checkGrid() {
         for (int r = 0; r<9; r++) {
             for (int c = 0; c<9; c++) {
                 if (current[r][c] == 0) {
@@ -101,7 +101,7 @@ public class SudokuPuzzle {
     /**
      * @return true if board can be solved, false otherwise
      */
-    public boolean solveGrid() {
+    private boolean solveGrid() {
         int row = 0;
         int col = 0;
         for (int i = 0; i<81; i++) {
@@ -231,7 +231,7 @@ public class SudokuPuzzle {
      * Fills the board with numbers
      * @return returns true if the board is successfully filled, false otherwise
      */
-    public boolean fillGrid() {
+    private boolean fillGrid() {
         int row = 0;
         int col = 0;
         for (int i = 0; i<81; i++) {
@@ -385,7 +385,7 @@ public class SudokuPuzzle {
      * @param v value to be checked
      * @return
      */
-    public boolean checkMove(int v) {
+    private boolean checkMove(int v) {
         if (start[row][col] == 0) {
             if (v == 0) {
                 if (current[row][col] == 0) {

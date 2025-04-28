@@ -32,42 +32,7 @@ public class SudokuGUI {
         frame.setSize(400,500);
         frame.setResizable(false);
 
-        JMenuBar menuBar = new JMenuBar();
-        JMenu file = new JMenu("Menu");
-
-        JMenuItem restart = new JMenuItem("Start Over");
-        restart.setToolTipText("New game");
-        restart.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent event) {
-                //new game
-                newGame();
-            }
-        });
-        file.add(restart);
-
-        JMenuItem instructions = new JMenuItem("Instructions");
-        instructions.setToolTipText("Show instructions");
-        instructions.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent event) {
-                //show instructions
-                SudokuInstructions.showInstructions();
-            }
-        });
-        file.add(instructions);
-
-        JMenuItem fileClose = new JMenuItem("Close");
-        fileClose.setToolTipText("Exit application");
-        fileClose.addActionListener(new ActionListener() {
-            public void actionPerformed(ActionEvent event) {
-                //close game
-                endGame();
-            }
-        });
-        file.add(fileClose);
-
-        menuBar.add(file);
-
-        frame.setJMenuBar(menuBar);
+        createMenuBar();
 
         panel = new JPanel();
         panel.setLayout(new GridLayout(3,3));
@@ -105,6 +70,48 @@ public class SudokuGUI {
         frame.pack();
 
         frame.addKeyListener(new SudokuController(puzzle));
+    }
+
+    /**
+     * Creates the menu bar
+     */
+    private void createMenuBar() {
+        JMenuBar menuBar = new JMenuBar();
+        JMenu file = new JMenu("Menu");
+
+        JMenuItem restart = new JMenuItem("Start Over");
+        restart.setToolTipText("New game");
+        restart.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent event) {
+                //new game
+                newGame();
+            }
+        });
+        file.add(restart);
+
+        JMenuItem instructions = new JMenuItem("Instructions");
+        instructions.setToolTipText("Show instructions");
+        instructions.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent event) {
+                //show instructions
+                SudokuInstructions.showInstructions();
+            }
+        });
+        file.add(instructions);
+
+        JMenuItem fileClose = new JMenuItem("Close");
+        fileClose.setToolTipText("Exit application");
+        fileClose.addActionListener(new ActionListener() {
+            public void actionPerformed(ActionEvent event) {
+                //close game
+                endGame();
+            }
+        });
+        file.add(fileClose);
+
+        menuBar.add(file);
+
+        frame.setJMenuBar(menuBar);
     }
 
     /**
@@ -206,7 +213,7 @@ public class SudokuGUI {
     /**
      * Ends the game
      */
-    public void endGame() {
+    private void endGame() {
         frame.dispose();
         System.exit(0);
     }
@@ -214,7 +221,7 @@ public class SudokuGUI {
     /**
      * Starts a new game
      */
-    public void newGame() {
+    private void newGame() {
         frame.dispose();
         new SudokuPuzzle();
     }
